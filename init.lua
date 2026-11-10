@@ -1,8 +1,8 @@
 require("config.lazy")
 
 vim.opt.tabstop = 2      -- Visual width of a tab, tabs bec
-vim.opt.softtabstop = 4  -- Number of spaces a tab counts for while editing
-vim.opt.shiftwidth = 4   -- Size of an indent
+vim.opt.softtabstop = 2  -- Number of spaces a tab counts for while editing
+vim.opt.shiftwidth = 2   -- Size of an indent
 vim.opt.expandtab = true -- Turn tabs into spaces
 vim.opt.termguicolors = true -- For nvim-notify
 
@@ -21,3 +21,7 @@ vim.opt.listchars = {
   extends = '»', -- Optional: character to show when lines extend off-screen
   precedes = '«', -- Optional: character to show when lines extend off-screen
 }
+
+vim.api.nvim_create_user_command('Format', function()
+    vim.lsp.buf.format({ async = true })
+end, {})

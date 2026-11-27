@@ -63,8 +63,11 @@ return {
 			},
 		},
 	},
-	{
-		"nvim-treesitter/nvim-treesitter",
-    opts = {},
-	},
+  {
+    "romus204/tree-sitter-manager.nvim",
+    dependencies = {}, -- tree-sitter CLI must be installed system-wide
+    config = function()
+      require("tree-sitter-manager").setup()
+    end,
+  },
 }

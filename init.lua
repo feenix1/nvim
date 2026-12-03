@@ -23,6 +23,8 @@ vim.opt.listchars = {
   precedes = '«', -- Optional: character to show when lines extend off-screen
 }
 
+vim.opt.colorcolumn = "81"
+
 -- init treesitter for each file, is this actually needed?
 vim.api.nvim_create_autocmd('FileType', {
   pattern = { '<filetype>' },
